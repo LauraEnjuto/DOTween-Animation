@@ -175,7 +175,8 @@ Shader "HappyCube/Jelly Cube"
 
                 if (_EyeDizzy > 0.5) return SpiralDistance(p);
                 if (_EyeSqueeze > 0.5) return SqueezedEyeDistance(p);
-                if (happy > 0.5) return HappyEyeDistance(p);
+                // The wink sits higher so it lines up with the open eye.
+                if (happy > 0.5) return HappyEyeDistance(p - float2(0.0, side > 0.0 ? 0.05 * _Wink : 0.0));
                 return OpenEyeDistance(p);
             }
 

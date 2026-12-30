@@ -10,8 +10,8 @@ A little glowing cube wakes up, looks around, gets dizzy, jumps... and earns its
 |---|---|---|
 | 💤 Wake up | Appears asleep, opens its eyes and stretches | Squash and stretch, `Ease.OutElastic` |
 | 👀 Look around | The eyes go first and the body follows | Overlapping tweens with `Insert` and `Join` |
-| 😵 Get dizzy | Spins on one vertex and lands with spiral eyes | Full turns with `RotateMode.FastBeyond360`, `DOColor` |
-| 🤸 Big jump | Squeezes down, flips through the air and lands | Anticipation, `DOJump`, `DOShakePosition` |
+| 😵 Get dizzy | Spins on one vertex until some ducklings circle over its head | Full turns with `RotateMode.FastBeyond360`, `DOColor` |
+| 🤸 Big jump | Squeezes down, flips through the air and lands | Anticipation, `DOJump`, `DOPunchPosition` |
 | 🏆 Happy moment | Finds its achievement and celebrates | UI tweens with `DOAnchorPosX` and `DOFade` |
 | 😉 Goodbye | Winks, shakes, disappears and starts again | `DOShakeScale`, looping with `OnComplete` |
 
@@ -22,6 +22,7 @@ A little glowing cube wakes up, looks around, gets dizzy, jumps... and earns its
 - **[HappyCubeStory](Assets/Scripts/HappyCubeStory.cs)**: the director. One `Sequence` per scene, chained into a loop.
 - **[CubeBody](Assets/Scripts/CubeBody.cs)**: squash, lean, spin, jump and color. The cube gets wider when it is squashed, so it always keeps its volume.
 - **[CubeFace](Assets/Scripts/CubeFace.cs)**: moods, blinks and winks.
+- **[DizzyBirds](Assets/Scripts/DizzyBirds.cs)**: ducklings and stars that fly in circles, moved by a single tween.
 - **[AchievementPopup](Assets/Scripts/AchievementPopup.cs)**: the Steam-style popup.
 - **[JellyCube shader](Assets/Shaders/JellyCube.shader)**: gives each side a flat color, bends the body and draws the face with math instead of textures. DOTween animates its properties.
 

@@ -19,6 +19,10 @@ public class CubeBody : MonoBehaviour
     [Tooltip("Renderer that uses the Jelly Cube shader.")]
     [SerializeField] private Renderer jellyRenderer;
 
+    [Header("Jump")]
+    [Tooltip("Gravity of every jump: higher values make the cube heavier.")]
+    [SerializeField, Min(1f)] private float gravityMetersPerSecondSquared = 21f;
+
     #endregion
 
     #region Private Fields
@@ -145,11 +149,20 @@ public class CubeBody : MonoBehaviour
     }
 
     /// <summary>
-    /// Jumps to a position: slows down going up and speeds up coming down.
+    /// Jumps to a position. The time in the air depends on the height,
+    /// so small and big jumps feel the same gravity.
     /// </summary>
-    public Tween JumpTo(Vector3 position, float heightMeters, float durationSeconds)
+    public Tween JumpTo(Vector3 position, float heightMeters)
     {
-        return transform.DOJump(position, heightMeters, 1, durationSeconds).SetEase(Ease.Linear);
+        return transform.DOJump(position, heightMeters, 1, GetJumpSeconds(heightMeters)).SetEase(Ease.Linear);
+    }
+
+    /// <summary>
+    /// Time that a jump of a given height spends in the air.
+    /// </summary>
+    public float GetJumpSeconds(float heightMeters)
+    {
+        return Mathf.Sqrt(8f * heightMeters / gravityMetersPerSecondSquared);
     }
 
     /// <summary>
