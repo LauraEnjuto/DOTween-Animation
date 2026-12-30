@@ -4,8 +4,6 @@ A little glowing cube wakes up, looks around, gets dizzy, jumps... and earns its
 
 ![A glowing cube wakes up, looks around, spins until it gets dizzy, does a flip and celebrates its achievement](Docs/happy-cube.webp)
 
-🎬 [Download the full quality video (1080p, 60 fps)](Docs/happy-cube.mp4)
-
 ## 📖 The story
 
 | Scene | What happens | What it shows |
